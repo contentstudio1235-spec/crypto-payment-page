@@ -7,34 +7,39 @@ function App() {
 
   const handlePay = () => {
     if (!orderId || !email) {
-      setError("Please enter Order Number and Email");
+      setError("Please enter your Order Number and Email");
       return;
     }
 
-    // Open Kima later
-    openKima(orderId, email);
+    alert(
+      "Payment gateway is being enabled.\n\n" +
+      "Your order is saved and you will be able to pay shortly."
+    );
   };
 
   return (
-    <div style={{ maxWidth: 400, margin: "50px auto" }}>
+    <div style={{ maxWidth: 420, margin: "60px auto", fontFamily: "Arial" }}>
       <h2>Pay with Crypto</h2>
+
+      <p>
+        Enter the <b>Order Number</b> shown on your Shopify order page
+        and the email you used during checkout.
+      </p>
 
       <label>Order Number</label>
       <input
-        type="text"
         value={orderId}
         onChange={(e) => setOrderId(e.target.value)}
         placeholder="Example: 1101"
-        style={{ width: "100%", padding: 8, marginBottom: 12 }}
+        style={{ width: "100%", padding: 10, marginBottom: 12 }}
       />
 
-      <label>Email used in checkout</label>
+      <label>Email</label>
       <input
-        type="email"
         value={email}
         onChange={(e) => setEmail(e.target.value)}
         placeholder="you@email.com"
-        style={{ width: "100%", padding: 8, marginBottom: 12 }}
+        style={{ width: "100%", padding: 10, marginBottom: 12 }}
       />
 
       {error && <p style={{ color: "red" }}>{error}</p>}
@@ -43,15 +48,29 @@ function App() {
         onClick={handlePay}
         style={{
           width: "100%",
-          padding: 12,
-          background: "black",
-          color: "white",
+          padding: 14,
+          background: "#000",
+          color: "#fff",
           border: "none",
           cursor: "pointer"
         }}
       >
-        Pay Now
+        Pay Now (Crypto)
       </button>
+
+      <hr style={{ margin: "30px 0" }} />
+
+      <p><b>Supported payment methods:</b></p>
+      <ul>
+        <li>USDC</li>
+        <li>USDT</li>
+        <li>All supported blockchains</li>
+        <li>Credit / Debit Card</li>
+      </ul>
+
+      <p style={{ fontSize: 12, color: "#666" }}>
+        Payments are processed securely. Your order will be confirmed after payment.
+      </p>
     </div>
   );
 }
