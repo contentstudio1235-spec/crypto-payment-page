@@ -1,61 +1,57 @@
-function App() {
-  const params = new URLSearchParams(window.location.search);
+import { useState } from "react";
 
-  const orderId = params.get("orderId");
-  const amount = params.get("amount");
-  const email = params.get("email");
+function App() {
+  const [orderId, setOrderId] = useState("");
+  const [email, setEmail] = useState("");
+  const [error, setError] = useState("");
+
+  const handlePay = () => {
+    if (!orderId || !email) {
+      setError("Please enter Order Number and Email");
+      return;
+    }
+
+    // Open Kima later
+    openKima(orderId, email);
+  };
 
   return (
-    <div
-      style={{
-        maxWidth: "480px",
-        margin: "40px auto",
-        padding: "24px",
-        border: "1px solid #e5e5e5",
-        borderRadius: "8px",
-        fontFamily: "Arial, sans-serif"
-      }}
-    >
-      <h2 style={{ marginBottom: "8px" }}>Pay with Crypto</h2>
+    <div style={{ maxWidth: 400, margin: "50px auto" }}>
+      <h2>Pay with Crypto</h2>
 
-      <p style={{ color: "#555", marginBottom: "24px" }}>
-        Complete your order using crypto or card.
-      </p>
+      <label>Order Number</label>
+      <input
+        type="text"
+        value={orderId}
+        onChange={(e) => setOrderId(e.target.value)}
+        placeholder="Example: 1101"
+        style={{ width: "100%", padding: 8, marginBottom: 12 }}
+      />
 
-      <hr />
+      <label>Email used in checkout</label>
+      <input
+        type="email"
+        value={email}
+        onChange={(e) => setEmail(e.target.value)}
+        placeholder="you@email.com"
+        style={{ width: "100%", padding: 8, marginBottom: 12 }}
+      />
 
-      <p><strong>Order ID:</strong> {orderId}</p>
-      <p><strong>Amount:</strong> ₹{amount}</p>
-      <p><strong>Email:</strong> {email || "Provided at checkout"}</p>
-
-      <hr />
-
-      <p><strong>Supported payment methods:</strong></p>
-      <ul>
-        <li>USDC</li>
-        <li>USDT</li>
-        <li>Any supported blockchain</li>
-        <li>Credit</li>
-      </ul>
+      {error && <p style={{ color: "red" }}>{error}</p>}
 
       <button
+        onClick={handlePay}
         style={{
           width: "100%",
-          padding: "14px",
-          fontSize: "16px",
-          marginTop: "20px",
+          padding: 12,
+          background: "black",
+          color: "white",
+          border: "none",
           cursor: "pointer"
         }}
-        onClick={() =>
-          alert("Kima crypto payment widget will open here later")
-        }
       >
         Pay Now
       </button>
-
-      <p style={{ fontSize: "12px", color: "#777", marginTop: "16px" }}>
-        Your order will be confirmed immediately after payment.
-      </p>
     </div>
   );
 }
