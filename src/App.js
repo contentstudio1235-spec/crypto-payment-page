@@ -5,17 +5,18 @@ function App() {
   const [email, setEmail] = useState("");
   const [error, setError] = useState("");
 
-  const handlePay = () => {
-    if (!orderId || !email) {
-      setError("Please enter your Order Number and Email");
-      return;
-    }
+const handlePay = () => {
+  setError(""); // clear old error first
 
-    alert(
-      "Payment gateway is being enabled.\n\n" +
-      "Your order is saved and you will be able to pay shortly."
-    );
-  };
+  if (!orderId.trim() || !email.trim()) {
+    setError("Please enter your Order Number and Email");
+    return;
+  }
+
+  // TEMP placeholder until Kima
+  alert("Redirecting to secure crypto payment...");
+};
+
 
   return (
     <div style={{ maxWidth: 420, margin: "60px auto", fontFamily: "Arial" }}>
@@ -41,6 +42,21 @@ function App() {
         placeholder="you@email.com"
         style={{ width: "100%", padding: 10, marginBottom: 12 }}
       />
+{orderId && (
+  <div
+    style={{
+      marginTop: 12,
+      padding: 12,
+      background: "#f5f5f5",
+      borderRadius: 6,
+      fontSize: 14
+    }}
+  >
+    <b>Order:</b> #{orderId}
+    <br />
+    <b>Amount:</b> As shown on your Shopify order page
+  </div>
+)}
 
       {error && <p style={{ color: "red" }}>{error}</p>}
 
