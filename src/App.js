@@ -98,7 +98,11 @@ const handlePay = () => {
   </ol>
 </div>
 
+
   );
 }
-
+<p style={{ fontSize: 13, color: "#555", marginTop: 20 }}>
+  Need help? Contact us at <b>support@casanft.shop</b><br />
+  Please include your Order Number in the message.
+</p>
 export default App;
