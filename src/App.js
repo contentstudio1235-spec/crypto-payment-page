@@ -88,6 +88,16 @@ const handlePay = () => {
         Payments are processed securely. Your order will be confirmed after payment.
       </p>
     </div>
+<div style={{ marginTop: 20, fontSize: 14 }}>
+  <b>What happens next?</b>
+  <ol>
+    <li>Complete your crypto or card payment</li>
+    <li>Your payment is securely processed</li>
+    <li>Your Shopify order is marked as paid</li>
+    <li>We begin processing your order</li>
+  </ol>
+</div>
+
   );
 }
 
